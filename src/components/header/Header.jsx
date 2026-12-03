@@ -38,12 +38,20 @@ const Header = () => {
                             ))}
                         </ul>
 
-                        <Link
-                            to="/dashboard/addTodo"
-                            className="hidden rounded-lg bg-green-600 px-5 py-2.5 font-semibold text-white transition duration-300 hover:bg-green-700 lg:inline-flex"
-                        >
-                            Dashboard
-                        </Link>
+                        <div className="hidden items-center gap-3 lg:flex">
+                            <Link
+                                to="/auth/login"
+                                className="rounded-lg border border-white/30 px-4 py-2.5 font-semibold text-white transition duration-300 hover:border-green-400 hover:text-green-400"
+                            >
+                                Sign In
+                            </Link>
+                            <Link
+                                to="/auth/register"
+                                className="rounded-lg bg-green-600 px-5 py-2.5 font-semibold text-white transition duration-300 hover:bg-green-700"
+                            >
+                                Register
+                            </Link>
+                        </div>
 
                         <button
                             type="button"
@@ -73,11 +81,20 @@ const Header = () => {
                                 ))}
                                 <li>
                                     <Link
-                                        to="/dashboard/addTodo"
+                                        to="/auth/login"
+                                        className="mt-2 inline-flex w-full items-center justify-center rounded-lg border border-white/30 px-5 py-2.5 font-semibold text-white transition hover:border-green-400 hover:text-green-400"
+                                        onClick={closeMenu}
+                                    >
+                                        Sign In
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        to="/auth/register"
                                         className="mt-2 inline-flex w-full items-center justify-center rounded-lg bg-green-600 px-5 py-2.5 font-semibold text-white transition hover:bg-green-700"
                                         onClick={closeMenu}
                                     >
-                                        Dashboard
+                                        Register
                                     </Link>
                                 </li>
                             </ul>
