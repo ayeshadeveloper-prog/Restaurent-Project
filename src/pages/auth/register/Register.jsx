@@ -1,12 +1,43 @@
 import { Button, ConfigProvider, Form, Input, message } from "antd"
 import { LockOutlined, MailOutlined, UserOutlined } from "@ant-design/icons"
-import { Link } from "react-router-dom"
-
+import { Link,useNavigate } from "react-router-dom"
+import axois from "axios"
 const Register = () => {
 
-    const submit = (values) => {
+    const navigate = useNavigate();
+
+    const submit = async (values) => {
         // show alert of all values 
         // alert(`Full Name: ${values.fullName}\nEmail ${values.email}\nPassword ${values.password}\nConfirm Password ${values.confirmPassword}`);
+        
+
+        const userData = {
+            'userName': values.fullName,
+            'email': values.email,
+            'password': values.password
+        }
+        // console.log(userData);
+
+        try {
+
+            const URL = "http://localhost:4000/auth/signup";
+
+            await axois.post(URL,userData);
+
+            message.success("You are registered successfully!");
+
+            navigate("/auth/login")
+
+            
+        } catch (error) {
+            alert(error);
+        }
+        finally{
+            
+        }
+
+        
+        
     }
 
     return (
